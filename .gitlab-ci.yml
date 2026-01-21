@@ -4,7 +4,6 @@ image:
 
 stages:
   - init
-  - import
   - plan
   - apply
 
@@ -25,17 +24,6 @@ init:
       - terraform.tfstate
   rules:
     - when: always
-
-import:
-  stage: import
-  script:
-    - terraform init
-    - terraform import aws_instance.existing_ec2 ${TF_VAR_instance_id}
-  artifacts:
-    paths:
-      - terraform.tfstate
-  rules:
-    - when: manual
 
 plan:
   stage: plan
